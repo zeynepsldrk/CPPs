@@ -5,6 +5,8 @@ Dog::Dog()
     std::cout << "Dog constructor called" << std::endl;
     type = "Dog";
     dogBrain = new Brain();
+    if (dogBrain != NULL)
+        std::cout << "Dog's brain created succesfully." << std::endl;
 }
 
 Dog::~Dog()
@@ -25,11 +27,20 @@ Dog& Dog::operator=(const Dog &other)
     if (this != &other)
     {
         Animal::operator=(other);
-        this->type = other.type;
         delete dogBrain;
         dogBrain = new Brain(*other.dogBrain);
     }
     return *this;
+}
+
+void Dog::setIdeas(int index, std::string idea)
+{
+    dogBrain->ideas[index] = idea;
+}
+
+std::string Dog::getIdeas(int index) const
+{
+    return dogBrain->ideas[index];
 }
 
 void Dog::makeSound() const

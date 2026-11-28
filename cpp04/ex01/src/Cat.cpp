@@ -5,6 +5,8 @@ Cat::Cat()
     std::cout << "Cat constructor called" << std::endl;
     type = "Cat";
     catBrain = new Brain();
+    if (catBrain != NULL)
+        std::cout << "Cat's brain created succesfully." << std::endl;
 }
 
 Cat::~Cat()
@@ -25,13 +27,22 @@ Cat& Cat::operator=(const Cat &other)
     if (this != &other)
     {
         Animal::operator=(other);
-        this->type = other.type;
         delete catBrain; //pointer başka bi nesneyi göstreceği için eski
         //nesneyi silmek gerekli. Aslında iki pointer aynı nesneyi gösterebilir
         //ancak bu durumda diğer pointer tarafından nesne değiştirilme riskine sahip olur.
         catBrain = new Brain(*other.catBrain);
     }
     return *this;
+}
+
+void Cat::setIdeas(int index, std::string idea)
+{
+    catBrain->ideas[index] = idea;
+}
+
+std::string Cat::getIdeas(int index) const
+{
+    return catBrain->ideas[index];
 }
 
 void Cat::makeSound() const

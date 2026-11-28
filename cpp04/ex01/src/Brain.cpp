@@ -29,7 +29,7 @@ Brain::Brain(const Brain &other)
         
 Brain& Brain::operator=(const Brain &other)
 {
-    std::cout << "Brain copy assigment constructor called" << std::endl;
+    std::cout << "Brain copy assigment operator called" << std::endl;
     
     if (this != &other)
     {
