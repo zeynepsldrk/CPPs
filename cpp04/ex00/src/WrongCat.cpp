@@ -20,10 +20,7 @@ WrongCat& WrongCat::operator=(const WrongCat &other)
 {
     std::cout << "WrongCat copy assignment operator called" << std::endl;
     if (this != &other)
-    {
         WrongAnimal::operator=(other);
-        this->type = other.type;
-    }
     return *this;
 }
 
