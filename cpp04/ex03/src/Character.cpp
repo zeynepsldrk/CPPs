@@ -1,12 +1,12 @@
 #include "Character.hpp"
 
-Character::Character() : name()
+Character::Character() : name(), materiaHolder()
 {
     std::cout << "Character constructor called" << std::endl;
     int i = 0;
     while (i < 4)
     {
-        invontery[i] = NULL;
+        inventory[i] = NULL;
         i++;
     }
 }
@@ -14,6 +14,13 @@ Character::Character() : name()
 Character::~Character()
 {
     std::cout << "Character destructor called" << std::endl;
+    materiaHolder.~MateriaHolder();
+    int i = 0;
+    while (i < 4)
+    {
+        delete inventory[i];
+        i++;
+    }
 }
 
 Character::Character(const Character &other) //?
@@ -29,22 +36,49 @@ Character& Character::operator=(const Character &other) //?
     return *this;
 }
 
-std::string const & getName()
+Character::Character(std::string const & name)
 {
-
+    this->name = name;
+    int i = 0;
+    while (i < 4)
+    {
+        inventory[i] = NULL;
+        i++;
+    }
 }
 
-void equip(AMateria* m)
+std::string const & Character::getName() const
 {
-
+    return name;
 }
 
-void unequip(int idx)
+void Character::equip(AMateria* m)
 {
-
+    int i = 0;
+    while (i < 4)
+    {
+        if (inventory[i] == NULL)
+        {
+            inventory[i] = m;
+            break;
+        }
+        i++;
+    }
 }
 
-void use(int idx, ICharacter& target)
+void Character::unequip(int idx)
 {
-    
+    if (idx >= 0 && idx < 4 && inventory[idx])
+    {
+        materiaHolder.setMateria(idx, inventory[idx]);
+        inventory[idx] = NULL;
+    }
+}
+
+void Character::use(int idx, ICharacter& target)
+{
+    if (idx >= 0 && idx < 4 && inventory[idx])
+    {
+        inventory[idx]->use(target);
+    }
 }

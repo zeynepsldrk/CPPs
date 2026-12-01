@@ -1,6 +1,8 @@
 #ifndef ICE_HPP
 #define ICE_HPP
 
+#include "AMateria.hpp"
+
 class Ice : public AMateria
 {
     public:
@@ -10,7 +12,8 @@ class Ice : public AMateria
         Ice& operator=(const Ice &other);
 
         Ice(std::string const & type);
-        virtual Ice* clone();
+        Ice* clone() const;
+        void use(ICharacter& target);
 };
 
 #endif

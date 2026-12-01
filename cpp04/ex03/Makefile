@@ -13,6 +13,7 @@ SRCS    = main.cpp \
 		  src/ICharacter.cpp \
 		  src/IMateriaSource.cpp \
 		  src/MateriaSource.cpp \
+		  src/MateriaHolder.cpp
 
 OBJS    = $(SRCS:.cpp=.o)
 
