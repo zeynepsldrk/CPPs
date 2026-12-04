@@ -2,32 +2,61 @@
 
 MateriaHolder::MateriaHolder()
 {
+    std::cout << "MateriaHolder constructor called" << std::endl;
     int i = 0;
 	while (i < 4)
+    {
         materia[i] = NULL;
+        i++;
+    }
 }
 
 MateriaHolder::~MateriaHolder()
 {
+    std::cout << "MateriaHolder destructor called" << std::endl;
     int i = 0;
 	while (i < 4)
+    {
         delete materia[i];
+        i++;
+    }
 }
 
 MateriaHolder::MateriaHolder(const MateriaHolder &other)
 {
-    for (int i = 0; i < 4; i++)
-        materia[i] = other.materia[i];
+    std::cout << "MateriaHolder copy constructor called" << std::endl;
+    int i = 0;
+    while (i < 4)
+    {
+        if (other.materia[i])
+            materia[i] = other.materia[i]->clone();
+        else
+            materia[i] = NULL;
+        i++;
+    }
 }
 
 MateriaHolder& MateriaHolder::operator=(const MateriaHolder &other)
 {
+    std::cout << "MateriaHolder copy assignment operator called" << std::endl;
     if (this != &other)
     {
-        for (int i = 0; i < 4; i++)
+        int i = 0;
+        while (i < 4)
+        {
             delete materia[i];
-        for (int i = 0; i < 4; i++)
-            materia[i] = other.materia[i];
+            materia[i] = NULL;
+            i++;
+        }
+        i = 0;
+        while (i < 4)
+        {
+            if (other.materia[i])
+                materia[i] = other.materia[i]->clone();
+            else
+                materia[i] = NULL;
+            i++;
+        }
     }
     return *this;
 }

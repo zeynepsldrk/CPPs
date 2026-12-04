@@ -10,8 +10,6 @@ SRCS    = main.cpp \
 		  src/Character.cpp \
 		  src/Cure.cpp \
 		  src/Ice.cpp \
-		  src/ICharacter.cpp \
-		  src/IMateriaSource.cpp \
 		  src/MateriaSource.cpp \
 		  src/MateriaHolder.cpp
 

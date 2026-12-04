@@ -23,16 +23,44 @@ Character::~Character()
     }
 }
 
-Character::Character(const Character &other) //?
+Character::Character(const Character &other) : name(other.name), materiaHolder(other.materiaHolder)
 {
     std::cout << "Character copy constructor called" << std::endl;
+    int i = 0;
+    while (i < 4)
+    {
+        if (other.inventory[i])
+            inventory[i] = other.inventory[i]->clone();
+        else
+            inventory[i] = NULL;
+        i++;
+    }
 }
 
-Character& Character::operator=(const Character &other) //?
+Character& Character::operator=(const Character &other)
 {
     std::cout << "Character copy assignment operator called" << std::endl;
     if (this != &other)
-    
+    {
+        int i = 0;
+        while (i < 4)
+        {
+            delete inventory[i];
+            inventory[i] = NULL;
+            i++;
+        }
+        name = other.name;
+        materiaHolder = other.materiaHolder;
+        i = 0;
+        while (i < 4)
+        {
+            if (other.inventory[i])
+                inventory[i] = other.inventory[i]->clone();
+            else
+                inventory[i] = NULL;
+            i++;
+        }
+    }
     return *this;
 }
 

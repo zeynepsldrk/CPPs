@@ -12,7 +12,7 @@ class AMateria
 
     public:
         AMateria();
-        ~AMateria();
+        virtual ~AMateria();
         AMateria(const AMateria &other);
         AMateria& operator=(const AMateria &other);
 
