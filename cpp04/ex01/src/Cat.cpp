@@ -5,8 +5,7 @@ Cat::Cat()
     std::cout << "Cat constructor called" << std::endl;
     type = "Cat";
     catBrain = new Brain();
-    if (catBrain != NULL)
-        std::cout << "Cat's brain created succesfully." << std::endl;
+    std::cout << "Cat's brain created succesfully." << std::endl;
 }
 
 Cat::~Cat()

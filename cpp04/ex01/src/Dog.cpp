@@ -5,8 +5,7 @@ Dog::Dog()
     std::cout << "Dog constructor called" << std::endl;
     type = "Dog";
     dogBrain = new Brain();
-    if (dogBrain != NULL)
-        std::cout << "Dog's brain created succesfully." << std::endl;
+    std::cout << "Dog's brain created succesfully." << std::endl;
 }
 
 Dog::~Dog()
