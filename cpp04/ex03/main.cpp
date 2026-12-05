@@ -195,10 +195,11 @@ void storyLine()
     AMateria *materia1 = source->createMateria("ice");
     AMateria *materia2 = source->createMateria("cure");
 
-    healer[0]->equip(materia1);
-    healer[1]->equip(materia1->clone());
-    warrior[0]->equip(materia2);
-    warrior[1]->equip(materia2->clone());
+    healer[0]->equip(materia2);
+    healer[1]->equip(materia2->clone());
+    warrior[0]->equip(materia1);
+    AMateria *materia3 = materia1->clone();
+    warrior[1]->equip(materia1->clone());
 
     healer[0]->use(0, *warrior[0]);
     healer[1]->use(0, *warrior[1]);
@@ -206,18 +207,23 @@ void storyLine()
     warrior[0]->use(0, *warrior[1]);
     warrior[1]->use(0, *warrior[0]);
 
-    warrior[1]->equip(materia2->clone());
+    warrior[1]->equip(materia3);
     warrior[0]->unequip(0);
-    warrior[1]->equip(materia2->clone());
+    warrior[1]->unequip(1);
+    warrior[1]->equip(materia3);
 
     warrior[0]->use(0, *warrior[1]);
     warrior[1]->use(0, *warrior[0]);
+    warrior[1]->use(1, *warrior[0]);
+    warrior[1]->use(2, *warrior[0]);
 
     delete source;
     delete healer[0];
     delete healer[1];
     delete warrior[0];
     delete warrior[1];
+
+    std::cout << "\n----- End of Story Line -----\n" << std::endl;
 }
 
 

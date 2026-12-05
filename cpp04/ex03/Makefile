@@ -3,8 +3,6 @@ CFLAGS  = -Wall -Wextra -Werror -std=c++98 -Iincludes
 
 NAME    = materia
 
-SRC_DIR = src
-
 SRCS    = main.cpp \
 		  src/AMateria.cpp \
 		  src/Character.cpp \

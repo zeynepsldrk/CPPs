@@ -3,8 +3,6 @@ CFLAGS  = -Wall -Wextra -Werror -std=c++98 -Iincludes
 
 NAME    = animal
 
-SRC_DIR = src
-
 SRCS    = main.cpp \
 		  src/Animal.cpp \
 		  src/Cat.cpp \
