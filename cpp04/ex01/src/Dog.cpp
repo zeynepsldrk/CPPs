@@ -35,11 +35,15 @@ Dog& Dog::operator=(const Dog &other)
 
 void Dog::setIdeas(int index, std::string idea)
 {
+    if (index < 0 || index >= 100)
+        return;
     dogBrain->ideas[index] = idea;
 }
 
 std::string Dog::getIdeas(int index) const
 {
+    if (index < 0 || index >= 100)
+        return "";
     return dogBrain->ideas[index];
 }
 

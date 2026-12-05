@@ -37,11 +37,15 @@ Cat& Cat::operator=(const Cat &other)
 
 void Cat::setIdeas(int index, std::string idea)
 {
+    if (index < 0 || index >= 100)
+        return;
     catBrain->ideas[index] = idea;
 }
 
 std::string Cat::getIdeas(int index) const
 {
+    if (index < 0 || index >= 100)
+        return "";
     return catBrain->ideas[index];
 }
 
