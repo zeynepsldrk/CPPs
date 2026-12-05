@@ -65,6 +65,7 @@ Character& Character::operator=(const Character &other)
 
 Character::Character(std::string const & name)
 {
+    std::cout << "Character constructor parameter called" << std::endl;
     this->name = name;
     int i = 0;
     while (i < 4)
@@ -81,13 +82,23 @@ std::string const & Character::getName() const
 
 void Character::equip(AMateria* m)
 {
+    if(m == NULL)
+        return;
     int i = 0;
+    while (i < 4)
+    {
+        if (inventory[i] == m)
+            return;
+        i++;
+    }
+    i = 0;
     while (i < 4)
     {
         if (inventory[i] == NULL)
         {
+            materiaHolder.release(m);
             inventory[i] = m;
-            break;
+            return;
         }
         i++;
     }
@@ -97,7 +108,7 @@ void Character::unequip(int idx)
 {
     if (idx >= 0 && idx < 4 && inventory[idx])
     {
-        materiaHolder.setMateria(idx, inventory[idx]);
+        materiaHolder.add(inventory[idx]);
         inventory[idx] = NULL;
     }
 }

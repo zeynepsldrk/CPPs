@@ -4,7 +4,7 @@ MateriaHolder::MateriaHolder()
 {
     std::cout << "MateriaHolder constructor called" << std::endl;
     int i = 0;
-	while (i < 4)
+	while (i < 7)
     {
         materia[i] = NULL;
         i++;
@@ -15,7 +15,7 @@ MateriaHolder::~MateriaHolder()
 {
     std::cout << "MateriaHolder destructor called" << std::endl;
     int i = 0;
-	while (i < 4)
+	while (i < 7)
     {
         delete materia[i];
         i++;
@@ -26,7 +26,7 @@ MateriaHolder::MateriaHolder(const MateriaHolder &other)
 {
     std::cout << "MateriaHolder copy constructor called" << std::endl;
     int i = 0;
-    while (i < 4)
+    while (i < 7)
     {
         if (other.materia[i])
             materia[i] = other.materia[i]->clone();
@@ -42,14 +42,14 @@ MateriaHolder& MateriaHolder::operator=(const MateriaHolder &other)
     if (this != &other)
     {
         int i = 0;
-        while (i < 4)
+        while (i < 7)
         {
             delete materia[i];
             materia[i] = NULL;
             i++;
         }
         i = 0;
-        while (i < 4)
+        while (i < 7)
         {
             if (other.materia[i])
                 materia[i] = other.materia[i]->clone();
@@ -61,16 +61,31 @@ MateriaHolder& MateriaHolder::operator=(const MateriaHolder &other)
     return *this;
 }
 
-AMateria* MateriaHolder::getMateria(int idx) const
+void MateriaHolder::release(AMateria* m)
 {
-    return materia[idx];
+    int i = 0;
+    while (i < 7)
+    {
+        if (materia[i] == m)
+        {
+            materia[i] = NULL;
+            return;
+        }
+        i++;
+    }
 }
         
-void MateriaHolder::setMateria(int idx, AMateria* m)
+void MateriaHolder::add(AMateria* m)
 {
-	if (idx >= 0 && idx < 4)
-	{
-		delete materia[idx];
-		materia[idx] = m;
-	}
+    int i = 0;
+    while (i < 7)
+    {
+        if (materia[i] == NULL)
+        {
+            materia[i] = m;
+            return;
+        }
+        i++;
+    }
+    std::cout << "MateriaHolder is full." << std::endl;
 }

@@ -74,6 +74,7 @@ void MateriaSource::learnMateria(AMateria* materia)
         }
         i++;
     }
+    delete materia;
 }
 
 AMateria* MateriaSource::createMateria(std::string const & type)

@@ -11,7 +11,6 @@ class Cure: public AMateria
         Cure(const Cure &other);
         Cure& operator=(const Cure &other);
 
-        Cure(std::string const & type);
         Cure* clone() const;
         void use(ICharacter& target);
         

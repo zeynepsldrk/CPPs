@@ -6,7 +6,7 @@
 class MateriaHolder
 {
     private:
-        AMateria* materia[4];
+        AMateria* materia[7];
 		
     public:
         MateriaHolder();
@@ -14,8 +14,8 @@ class MateriaHolder
         MateriaHolder(const MateriaHolder &other);
         MateriaHolder& operator=(const MateriaHolder &other);
 
-        AMateria* getMateria(int idx) const;
-        void setMateria(int idx, AMateria* m);
+        void release(AMateria* m);
+        void add(AMateria* m);
 
 };
 
