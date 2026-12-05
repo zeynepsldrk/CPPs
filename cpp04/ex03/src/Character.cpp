@@ -14,7 +14,6 @@ Character::Character() : name(), materiaHolder()
 Character::~Character()
 {
     std::cout << "Character destructor called" << std::endl;
-    materiaHolder.~MateriaHolder();
     int i = 0;
     while (i < 4)
     {
