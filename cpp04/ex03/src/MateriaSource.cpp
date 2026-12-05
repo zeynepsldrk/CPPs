@@ -64,6 +64,8 @@ MateriaSource& MateriaSource::operator=(const MateriaSource &other)
 
 void MateriaSource::learnMateria(AMateria* materia)
 {
+    if (materia == NULL)
+        return;
     int i = 0;
     while (i < 4)
     {

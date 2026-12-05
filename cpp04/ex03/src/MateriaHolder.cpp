@@ -75,7 +75,7 @@ void MateriaHolder::release(AMateria* m)
     }
 }
         
-void MateriaHolder::add(AMateria* m)
+bool MateriaHolder::add(AMateria* m)
 {
     int i = 0;
     while (i < 7)
@@ -83,9 +83,10 @@ void MateriaHolder::add(AMateria* m)
         if (materia[i] == NULL)
         {
             materia[i] = m;
-            return;
+            return true;
         }
         i++;
     }
     std::cout << "MateriaHolder is full." << std::endl;
+    return false;
 }

@@ -15,7 +15,7 @@ class MateriaHolder
         MateriaHolder& operator=(const MateriaHolder &other);
 
         void release(AMateria* m);
-        void add(AMateria* m);
+        bool add(AMateria* m);
 
 };
 

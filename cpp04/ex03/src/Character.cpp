@@ -108,8 +108,8 @@ void Character::unequip(int idx)
 {
     if (idx >= 0 && idx < 4 && inventory[idx])
     {
-        materiaHolder.add(inventory[idx]);
-        inventory[idx] = NULL;
+        if (materiaHolder.add(inventory[idx]))
+            inventory[idx] = NULL;
     }
 }
 
